@@ -1,4 +1,3 @@
-# API Documentation
 ### `sio_connect(ip:string, port:int)`
 Connects to the specified address. Call this function before continuing using this extension.
 
