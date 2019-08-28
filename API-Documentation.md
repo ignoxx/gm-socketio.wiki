@@ -1,16 +1,19 @@
-### `sio_connect(ip:string, port:int)`
-Connects to the specified address. Call this function before continuing using this extension.
+### `sio_connect()`
+Connects to the window.location address. Call this function before continuing using this extension.
+
+### `sio_connect_by_url(address:string)`
+Same as `sio_connect()` but with the difference that you can connect to a different url.
 
 ### `sio_disconnect()`
 Closes the current connection.
 
 ### `sio_reconnect()`
-In case you've disconnected for whatever reason, you can use this function to reconnect to the server. (It will use the provided address from `sio_connect(ip:string, port:int)`
+In case you've disconnected for whatever reason, you can use this function to reconnect to the server. (It will use the provided address from `sio_connect()` or `sio_connect_by_url()`
 **(If connection is lost, socket.io will try re-connect by itself)** You don't need to implement this feature by yourself.
 
 ### `sio_addEvent(eventName:string)`
 Creates a new event, but you have to create a callback to your client in order to access the received data.
-**ATTENTION** you have to follow this naming scheme: `gmcallback_sio_on_**eventName**`. Where `**eventName**` is replaced by the name you have specified above as an argument. **For simplicity the event names are always lowercase**.
+**ATTENTION** you have to follow this naming scheme: `gmcallback_sio_on_**eventName**`. Where `**eventName**` is replaced by the name you have specified above as an argument. **Event names are case sensitive!**.
 
 **_Example:_**
 ```
