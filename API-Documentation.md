@@ -1,7 +1,7 @@
 ### `sio_connect()`
 Connects to the window.location address. Call this function before continuing using this extension.
 
-### `sio_connect_by_url(address:string)`
+### `sio_connect_by_url(url:string)`
 Same as `sio_connect()` but with the difference that you can connect to a different url.
 
 ### `sio_disconnect()`
