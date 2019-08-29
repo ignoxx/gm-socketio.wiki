@@ -8,7 +8,7 @@ Same as `sio_connect()` but with the difference that you can connect to a differ
 Closes the current connection.
 
 ### `sio_reconnect()`
-In case you've disconnected for whatever reason, you can use this function to reconnect to the server. (It will use the provided address from `sio_connect()` or `sio_connect_by_url()`
+In case you've disconnected for whatever reason, you can use this function to reconnect to the server. (It will use the provided address from `sio_connect()` or `sio_connect_by_url(url:string)`
 **(If connection is lost, socket.io will try re-connect by itself)** You don't need to implement this feature by yourself.
 
 ### `sio_addEvent(eventName:string)`
@@ -24,13 +24,14 @@ sio_addEvent("create_player");
 create a new script called: "gmcallback_sio_on_create_player"
 ```
 
-The callback script contains one argument `argument0`, which is the packet data received from the server. 
-To use the data, you've to decode the JSON string to DS Map. 
+The callback script contains one argument `argument0`, which is the packet data received from the server. If the server sends a JSON-object to the client, the client turns it automatically into a JSON-string. Otherwise it just passes the string right away.
+
+In this example our `argument0` is a JSON-string. To use the data, you've to decode the JSON-string to DSMap.
 
 **_Example:_**
 ##### In script `gmcallback_sio_on_create_player`
 ```
-// Decode the received JSON string to DS Map
+// Decode the received JSON string to DSMap
 var data = json_decode(argument[0]);
 
 // Access our data
@@ -41,8 +42,9 @@ var health = real(data[? "health"]);
 ```
 
 ### `sio_emit(eventName:string, data:string)`
-Send your data to the server. `eventName` is **lowercase!** `data` has to be a _JSON-string_. 
-In order to send a packet, I follow the example below.
+Send your data to the server. `eventName` is **case sensitive!**
+In order to send a packet, follow the example below.
+The data we send is a JSON-string.
 
 **_Example:_**
 ##### In script `sio_emit_create_player`
