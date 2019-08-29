@@ -42,7 +42,7 @@ var health = real(data[? "health"]);
 ```
 
 ### `sio_emit(eventName:string, data:string)`
-Send your data to the server. `eventName` is **case sensitive!**
+Send your data to the server. `eventName` is **case sensitive!** `data` can be either a string or JSON-string.
 In order to send a packet, follow the example below.
 The data we send is a JSON-string.
 
