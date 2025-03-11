@@ -59,7 +59,6 @@ var data = ds_map_create();
   data[? "y"] = y;
   sio_emit(eventName, json_encode(data));
 ds_map_destroy(data);
-
 ```
 
 ### `sio_get_connection_status() -> boolean`
